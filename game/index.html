@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duels — a lane-dueling card game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="table">
+  <!-- opponent strip: portrait, life, mana, hand backs, deck -->
+  <header id="warden-bar" class="hero-bar"></header>
+
+  <!-- the three lanes -->
+  <main id="lanes" aria-label="Battle lanes"></main>
+
+  <!-- message line + turn controls -->
+  <div id="midline">
+    <div id="banner" role="status"></div>
+    <div id="controls">
+      <button id="help-btn" type="button" title="How to play (H)">? Rules</button>
+      <button id="sound-btn" type="button" title="Toggle sound (M)">Sound on</button>
+      <button id="end-turn" type="button" title="End your turn (E)">End turn ▸</button>
+    </div>
+  </div>
+
+  <!-- player strip: portrait, life, mana, deck -->
+  <header id="player-bar" class="hero-bar"></header>
+
+  <!-- player's hand -->
+  <section id="hand" aria-label="Your hand"></section>
+</div>
+
+<!-- floating damage / heal numbers land here -->
+<div id="floaters"></div>
+<canvas id="embers"></canvas>
+
+<!-- title screen -->
+<div id="title-screen" class="overlay">
+  <div class="panel title-panel">
+    <div class="title-suits" aria-hidden="true">
+      <span class="suit-glyph ember">▲</span>
+      <span class="suit-glyph tide">●</span>
+      <span class="suit-glyph thorn">◆</span>
+    </div>
+    <h1>EMBERFALL<br>DUELS</h1>
+    <p class="tagline">Three lanes. One Ash Warden. Kindled cards burn brighter.</p>
+    <div class="title-rules">
+      <p><b>Play</b> creatures into the <span class="ember-t">Ember ▲</span>,
+         <span class="tide-t">Tide ●</span> and <span class="thorn-t">Thorn ◆</span> lanes.
+         A creature in its own suit's lane is <b>Kindled</b>: +1/+1.</p>
+      <p><b>Attack</b> down your lane — through the creature opposite, or into the
+         Warden himself. Bring his <b>24 life</b> to zero before he does the same to you.</p>
+      <p>Watch his <b>intent</b> banner: it tells you what he broods over next.
+         Counter it, or race him.</p>
+    </div>
+    <button id="start-btn" type="button" class="big-btn">Begin the duel</button>
+    <p class="keys-hint">Mouse, or keys 1–7 to pick a card · Q W E lanes · Space attack · Enter end turn</p>
+  </div>
+</div>
+
+<!-- rules overlay -->
+<div id="help-screen" class="overlay hidden">
+  <div class="panel">
+    <h2>How the duel works</h2>
+    <ul class="rules-list">
+      <li><b>Mana</b> grows by 1 each of your turns (max 8) and refills. Cards cost the gem in their corner.</li>
+      <li><b>Lanes:</b> one creature per lane per side. Click a card, then a glowing lane to play it.
+          A suit in its matching lane is <b>Kindled</b> (+1 attack, +1 health, golden rim).</li>
+      <li><b>Attacking:</b> click a ready creature (green ring) — it strikes down its lane.
+          It hits the creature opposite, or the hero if that slot is empty. Both creatures deal damage.</li>
+      <li><b>Rush</b> creatures attack the turn they arrive. Others wait a turn (grey ring).</li>
+      <li><b>Lifedrain</b> heals your hero for the damage dealt. <b>Thorns</b> reflects 1 back at the attacker.</li>
+      <li><b>Spells</b> resolve at once: burn a creature or hero, mend, draw, or swell a creature.</li>
+      <li>The <b>intent banner</b> names the suit and cost of the Warden's next planned card. Plan around it.</li>
+      <li>Empty deck? Each draw burns 1 life (fatigue). First hero to 0 life falls.</li>
+    </ul>
+    <button id="help-close" type="button" class="big-btn">Back to the table</button>
+  </div>
+</div>
+
+<!-- end screen (win or loss) -->
+<div id="end-screen" class="overlay hidden">
+  <div class="panel end-panel">
+    <div id="end-glyph" aria-hidden="true">▲</div>
+    <h2 id="end-title">Victory</h2>
+    <p id="end-text"></p>
+    <div id="end-stats"></div>
+    <button id="again-btn" type="button" class="big-btn">Duel again</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
